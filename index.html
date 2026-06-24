@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Butterbeans Cafe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Butterbeans Cafe home">
+      <span class="brand-mark">BC</span>
+      <span data-i18n="brand">Butterbeans Cafe</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#menu" data-i18n="navMenu">Menu</a>
+      <a href="#specials" data-i18n="navSpecials">Specials</a>
+      <a href="#custom-cake" data-i18n="navCustomize">Customize Cake</a>
+      <a href="#about" data-i18n="navAbout">About</a>
+      <a href="#contact" data-i18n="navContact">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <label class="language-control" for="languageSelect" aria-label="Change language">
+        <span aria-hidden="true">🌐</span>
+        <select id="languageSelect">
+          <option value="en">English</option>
+          <option value="kn">ಕನ್ನಡ</option>
+          <option value="hi">हिन्दी</option>
+        </select>
+      </label>
+      <a class="coupon-icon" href="#coupon" aria-label="Enter coupon code" title="Coupon offers">%</a>
+      <a class="party-icon" href="#party-hall" aria-label="Book party hall" title="Book party hall">★</a>
+      <a class="header-button" href="#custom-cake" data-i18n="orderNow">Order Now</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-video" aria-hidden="true">
+        <video autoplay muted loop playsinline>
+          <source src="AD.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="hero-content">
+        <p class="eyebrow" data-i18n="heroEyebrow">Fresh from the oven every morning</p>
+        <h1 data-i18n="brand">Butterbeans Cafe</h1>
+        <p class="hero-tagline" data-i18n="heroTagline">For the people who live to eat</p>
+        <p class="hero-copy" data-i18n="heroCopy">Soft breads, creamy cakes, crisp cookies, and celebration bakes made with warm service and honest ingredients.</p>
+        <div class="hero-actions">
+          <a class="primary-button" href="#menu" data-i18n="viewMenu">View Menu</a>
+          <a class="secondary-button" href="#specials" data-i18n="todaysSpecials">Today's Specials</a>
+          <a class="secondary-button" href="#custom-cake" data-i18n="personalizeCake">Personalize Cake</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="quick-info" aria-label="Store highlights" data-i18n-aria="storeHighlights">
+      <article>
+        <strong>7:00 AM - 9:00 PM</strong>
+        <span data-i18n="openDaily">Open daily</span>
+      </article>
+      <article>
+        <strong data-i18n="customCakes">Custom Cakes</strong>
+        <span data-i18n="customCakesSub">Birthdays, weddings, parties</span>
+      </article>
+      <article>
+        <strong data-i18n="freshSnacks">Fresh Snacks</strong>
+        <span data-i18n="freshSnacksSub">Puffs, rolls, sandwiches</span>
+      </article>
+    </section>
+
+    <section class="coupon-strip" id="coupon">
+      <div>
+        <p class="eyebrow" data-i18n="couponEyebrow">Have a coupon?</p>
+        <h2 data-i18n="couponTitle">Enter your code for cafe offers</h2>
+      </div>
+      <form class="coupon-form" id="couponForm">
+        <label class="sr-only" for="couponCode" data-i18n="couponLabel">Coupon code</label>
+        <input id="couponCode" type="text" placeholder="Try SWEET10" autocomplete="off">
+        <button type="submit" data-i18n="applyCoupon">Apply</button>
+      </form>
+      <p class="coupon-message" id="couponMessage" aria-live="polite"></p>
+    </section>
+
+    <section class="section" id="menu">
+      <div class="section-heading">
+        <p class="eyebrow" data-i18n="menuEyebrow">Bakery favorites</p>
+        <h2 data-i18n="ourMenu">Our Menu</h2>
+      </div>
+
+      <div class="menu-grid">
+        <article class="menu-card bread-card" id="breadCard" role="button" tabindex="0" aria-controls="breadOptions" aria-expanded="false">
+          <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=80" alt="Fresh bread loaves on a bakery counter">
+          <div>
+            <h3 data-i18n="freshBread">Fresh Bread</h3>
+            <p data-i18n="freshBreadDesc">Milk bread, brown bread, garlic loaf, buns, and pav.</p>
+            <span data-i18n="price35">From ₹35</span>
+            <button class="menu-mini-button" type="button" data-i18n="chooseBread">Choose bread</button>
+          </div>
+        </article>
+
+        <article class="menu-card cake-card" id="cakeCard" role="button" tabindex="0" aria-controls="cakeOptions" aria-expanded="false">
+          <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80" alt="Chocolate cake slice with rich frosting">
+          <div>
+            <h3 data-i18n="cakes">Cakes</h3>
+            <p data-i18n="cakesDesc">Chocolate truffle, black forest, vanilla, red velvet, and fruit cake.</p>
+            <span data-i18n="price450">From ₹450</span>
+            <button class="menu-mini-button" type="button" data-i18n="chooseCake">Choose cake</button>
+          </div>
+        </article>
+
+        <article class="menu-card cookie-card" id="cookieCard" role="button" tabindex="0" aria-controls="cookieOptions" aria-expanded="false">
+          <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=900&q=80" alt="Assorted cookies on a tray">
+          <div>
+            <h3 data-i18n="cookies">Cookies</h3>
+            <p data-i18n="cookiesDesc">Butter cookies, choco-chip, nankhatai, coconut, and rusk.</p>
+            <span data-i18n="price80">From ₹80</span>
+            <button class="menu-mini-button" type="button" data-i18n="chooseCookies">Choose cookies</button>
+          </div>
+        </article>
+
+        <article class="menu-card pizza-card" id="pizzaCard" role="button" tabindex="0" aria-controls="pizzaOptions" aria-expanded="false">
+          <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=80" alt="Fresh pizza slices with cheese and toppings">
+          <div>
+            <h3 data-i18n="pizzas">Pizzas</h3>
+            <p data-i18n="pizzasDesc">Cheesy slices, veggie toppings, paneer, corn, and cafe-style pizzas.</p>
+            <span data-i18n="price99">From ₹99</span>
+            <button class="menu-mini-button" type="button" data-i18n="choosePizza">Choose pizza</button>
+          </div>
+        </article>
+
+        <article class="menu-card sandwich-card" id="sandwichCard" role="button" tabindex="0" aria-controls="sandwichOptions" aria-expanded="false">
+          <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=900&q=80" alt="Cafe sandwich cut in half on a table">
+          <div>
+            <h3 data-i18n="sandwiches">Sandwiches</h3>
+            <p data-i18n="sandwichesDesc">Grilled, veggie, cheese, paneer, and club sandwiches.</p>
+            <span data-i18n="price69">From ₹69</span>
+            <button class="menu-mini-button" type="button" data-i18n="chooseSandwich">Choose sandwich</button>
+          </div>
+        </article>
+
+        <article class="menu-card burger-card" id="burgerCard" role="button" tabindex="0" aria-controls="burgerOptions" aria-expanded="false">
+          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=80" alt="Cafe burger with fresh vegetables and cheese">
+          <div>
+            <h3 data-i18n="burgers">Burgers</h3>
+            <p data-i18n="burgersDesc">Veg, cheese, paneer, crispy, and cafe-style loaded burgers.</p>
+            <span data-i18n="price89">From ₹89</span>
+            <button class="menu-mini-button" type="button" data-i18n="chooseBurger">Choose burger</button>
+          </div>
+        </article>
+
+        <article class="menu-card noodle-card" id="noodleCard" role="button" tabindex="0" aria-controls="noodleOptions" aria-expanded="false">
+          <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=900&q=80" alt="Bowl of noodles with vegetables">
+          <div>
+            <h3 data-i18n="noodles">Noodles</h3>
+            <p data-i18n="noodlesDesc">Veg noodles, schezwan noodles, hakka noodles, and cheesy noodles.</p>
+            <span data-i18n="price79">From ₹79</span>
+            <button class="menu-mini-button" type="button" data-i18n="chooseNoodles">Choose noodles</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="bread-options" id="breadOptions" hidden>
+        <div class="bread-options-heading">
+          <p class="eyebrow" data-i18n="breadOptionsEyebrow">Bread counter</p>
+          <h3 data-i18n="breadOptionsTitle">Pick your bread and toppings</h3>
+        </div>
+
+        <div class="bread-builder">
+          <div class="bread-list">
+            <label>
+              <input type="radio" name="breadType" checked>
+              <span data-i18n="breadMilk">Milk Bread</span>
+            </label>
+            <label>
+              <input type="radio" name="breadType">
+              <span data-i18n="breadBrown">Brown Bread</span>
+            </label>
+            <label>
+              <input type="radio" name="breadType">
+              <span data-i18n="breadGarlic">Garlic Loaf</span>
+            </label>
+            <label>
+              <input type="radio" name="breadType">
+              <span data-i18n="breadBun">Soft Buns</span>
+            </label>
+            <label>
+              <input type="radio" name="breadType">
+              <span data-i18n="breadPav">Pav</span>
+            </label>
+          </div>
+
+          <div class="sprinkle-options">
+            <p data-i18n="sprinkleTitle">Top sprinkle options</p>
+            <label>
+              <input type="checkbox" name="sprinkle" value="Sugar">
+              <span data-i18n="sprinkleSugar">Sugar sprinkle</span>
+            </label>
+            <label>
+              <input type="checkbox" name="sprinkle" value="Chocolate">
+              <span data-i18n="sprinkleChocolate">Chocolate sprinkle</span>
+            </label>
+            <label>
+              <input type="checkbox" name="sprinkle" value="Vanilla">
+              <span data-i18n="sprinkleVanilla">Vanilla sprinkle</span>
+            </label>
+          </div>
+        </div>
+
+        <button class="primary-button add-cart-button" type="button" id="addBreadToCart" data-i18n="addToCart">Add to Cart</button>
+
+      </div>
+
+      <div class="cake-options" id="cakeOptions" hidden>
+        <div class="bread-options-heading">
+          <p class="eyebrow" data-i18n="cakeOptionsEyebrow">Cake counter</p>
+          <h3 data-i18n="cakeOptionsTitle">Choose your cake type</h3>
+        </div>
+
+        <div class="cake-type-grid">
+          <label>
+            <input type="radio" name="cakeType" checked>
+            <span data-i18n="cakeChocolate">Chocolate Truffle</span>
+          </label>
+          <label>
+            <input type="radio" name="cakeType">
+            <span data-i18n="cakeBlackForest">Black Forest</span>
+          </label>
+          <label>
+            <input type="radio" name="cakeType">
+            <span data-i18n="cakeButterscotch">Butterscotch</span>
+          </label>
+          <label>
+            <input type="radio" name="cakeType">
+            <span data-i18n="cakeVanilla">Vanilla Cream</span>
+          </label>
+          <label>
+            <input type="radio" name="cakeType">
+            <span data-i18n="cakeRedVelvet">Red Velvet</span>
+          </label>
+          <label>
+            <input type="radio" name="cakeType">
+            <span data-i18n="cakeFruit">Fresh Fruit Cake</span>
+          </label>
+          <label>
+            <input type="radio" name="cakeType">
+            <span data-i18n="cakePhoto">Photo Cake</span>
+          </label>
+          <label>
+            <input type="radio" name="cakeType">
+            <span data-i18n="cakeEggless">Eggless Cake</span>
+          </label>
+        </div>
+
+        <a class="primary-button cake-customize-link" href="#custom-cake" data-i18n="personalizeSelectedCake">Personalize selected cake</a>
+        <button class="primary-button add-cart-button" type="button" id="addCakeToCart" data-i18n="addToCart">Add to Cart</button>
+      </div>
+
+      <div class="item-options" id="cookieOptions" hidden>
+        <div class="bread-options-heading">
+          <p class="eyebrow" data-i18n="cookieOptionsEyebrow">Cookie counter</p>
+          <h3 data-i18n="cookieOptionsTitle">Choose your cookie type</h3>
+        </div>
+        <div class="option-grid">
+          <label><input type="radio" name="cookieType" checked><span data-i18n="cookieButter">Butter Cookies</span></label>
+          <label><input type="radio" name="cookieType"><span data-i18n="cookieChocoChip">Choco-chip Cookies</span></label>
+          <label><input type="radio" name="cookieType"><span data-i18n="cookieNankhatai">Nankhatai</span></label>
+          <label><input type="radio" name="cookieType"><span data-i18n="cookieCoconut">Coconut Cookies</span></label>
+          <label><input type="radio" name="cookieType"><span data-i18n="cookieRusk">Rusk</span></label>
+          <label><input type="radio" name="cookieType"><span data-i18n="cookieBrownie">Brownie Cookies</span></label>
+        </div>
+        <button class="primary-button add-cart-button" type="button" id="addCookieToCart" data-i18n="addToCart">Add to Cart</button>
+      </div>
+
+      <div class="item-options" id="pizzaOptions" hidden>
+        <div class="bread-options-heading">
+          <p class="eyebrow" data-i18n="pizzaOptionsEyebrow">Pizza counter</p>
+          <h3 data-i18n="pizzaOptionsTitle">Choose your pizza</h3>
+        </div>
+        <div class="option-grid">
+          <label><input type="radio" name="pizzaType" checked><span data-i18n="pizzaMargherita">Margherita Pizza</span></label>
+          <label><input type="radio" name="pizzaType"><span data-i18n="pizzaVeggie">Veggie Delight Pizza</span></label>
+          <label><input type="radio" name="pizzaType"><span data-i18n="pizzaPaneer">Paneer Tikka Pizza</span></label>
+          <label><input type="radio" name="pizzaType"><span data-i18n="pizzaCornCheese">Corn Cheese Pizza</span></label>
+          <label><input type="radio" name="pizzaType"><span data-i18n="pizzaSpicy">Spicy Cafe Pizza</span></label>
+          <label><input type="radio" name="pizzaType"><span data-i18n="pizzaFarmhouse">Farmhouse Pizza</span></label>
+        </div>
+        <button class="primary-button add-cart-button" type="button" id="addPizzaToCart" data-i18n="addToCart">Add to Cart</button>
+      </div>
+
+      <div class="item-options" id="sandwichOptions" hidden>
+        <div class="bread-options-heading">
+          <p class="eyebrow" data-i18n="sandwichOptionsEyebrow">Sandwich counter</p>
+          <h3 data-i18n="sandwichOptionsTitle">Choose your sandwich</h3>
+        </div>
+        <div class="option-grid">
+          <label><input type="radio" name="sandwichType" checked><span data-i18n="sandwichVeg">Veg Sandwich</span></label>
+          <label><input type="radio" name="sandwichType"><span data-i18n="sandwichCheese">Cheese Sandwich</span></label>
+          <label><input type="radio" name="sandwichType"><span data-i18n="sandwichGrilled">Grilled Sandwich</span></label>
+          <label><input type="radio" name="sandwichType"><span data-i18n="sandwichPaneer">Paneer Sandwich</span></label>
+          <label><input type="radio" name="sandwichType"><span data-i18n="sandwichClub">Club Sandwich</span></label>
+          <label><input type="radio" name="sandwichType"><span data-i18n="sandwichCorn">Corn Mayo Sandwich</span></label>
+        </div>
+        <button class="primary-button add-cart-button" type="button" id="addSandwichToCart" data-i18n="addToCart">Add to Cart</button>
+      </div>
+
+      <div class="item-options" id="burgerOptions" hidden>
+        <div class="bread-options-heading">
+          <p class="eyebrow" data-i18n="burgerOptionsEyebrow">Burger counter</p>
+          <h3 data-i18n="burgerOptionsTitle">Choose your burger</h3>
+        </div>
+        <div class="option-grid">
+          <label><input type="radio" name="burgerType" checked><span data-i18n="burgerVeg">Veg Burger</span></label>
+          <label><input type="radio" name="burgerType"><span data-i18n="burgerCheese">Cheese Burger</span></label>
+          <label><input type="radio" name="burgerType"><span data-i18n="burgerPaneer">Paneer Burger</span></label>
+          <label><input type="radio" name="burgerType"><span data-i18n="burgerCrispy">Crispy Burger</span></label>
+          <label><input type="radio" name="burgerType"><span data-i18n="burgerLoaded">Loaded Cafe Burger</span></label>
+          <label><input type="radio" name="burgerType"><span data-i18n="burgerAlooTikki">Aloo Tikki Burger</span></label>
+        </div>
+        <button class="primary-button add-cart-button" type="button" id="addBurgerToCart" data-i18n="addToCart">Add to Cart</button>
+      </div>
+
+      <div class="item-options" id="noodleOptions" hidden>
+        <div class="bread-options-heading">
+          <p class="eyebrow" data-i18n="noodleOptionsEyebrow">Noodles counter</p>
+          <h3 data-i18n="noodleOptionsTitle">Choose your noodles</h3>
+        </div>
+        <div class="option-grid">
+          <label><input type="radio" name="noodleType" checked><span data-i18n="noodleVeg">Veg Noodles</span></label>
+          <label><input type="radio" name="noodleType"><span data-i18n="noodleHakka">Hakka Noodles</span></label>
+          <label><input type="radio" name="noodleType"><span data-i18n="noodleSchezwan">Schezwan Noodles</span></label>
+          <label><input type="radio" name="noodleType"><span data-i18n="noodleCheese">Cheese Noodles</span></label>
+          <label><input type="radio" name="noodleType"><span data-i18n="noodlePaneer">Paneer Noodles</span></label>
+          <label><input type="radio" name="noodleType"><span data-i18n="noodleManchurian">Manchurian Noodles</span></label>
+        </div>
+        <button class="primary-button add-cart-button" type="button" id="addNoodleToCart" data-i18n="addToCart">Add to Cart</button>
+      </div>
+
+      <div class="cart-panel" id="cartPanel" hidden>
+        <div>
+          <p class="eyebrow" data-i18n="cartEyebrow">Your cart</p>
+          <h3 data-i18n="cartTitle">Selected items</h3>
+          <ul class="cart-summary" id="cartSummary"></ul>
+        </div>
+
+        <div class="cart-next">
+          <a class="primary-button final-cart-link" href="#final-cart" data-i18n="goFinalCart">Go to Final Cart</a>
+        </div>
+
+        <fieldset class="payment-options">
+          <legend data-i18n="paymentTitle">Payment method</legend>
+          <label>
+            <input type="radio" name="paymentMethod" value="Cash on Delivery" checked>
+            <span data-i18n="cashOnDelivery">Cash on Delivery</span>
+          </label>
+          <label>
+            <input type="radio" name="paymentMethod" value="Pay Now using UPI">
+            <span data-i18n="payNowUpi">Pay Now using UPI</span>
+          </label>
+        </fieldset>
+
+        <p class="upi-note" id="upiNote" hidden data-i18n="upiNote">UPI payment will be confirmed by the cafe after your order details are received.</p>
+      </div>
+    </section>
+
+    <section class="section final-cart" id="final-cart">
+      <div class="final-cart-intro">
+        <p class="eyebrow" data-i18n="finalCartEyebrow">Final cart</p>
+        <h2 data-i18n="finalCartTitle">Review your order</h2>
+        <p data-i18n="finalCartCopy">Check your selected items, choose payment, then add your delivery address to complete the order request.</p>
+      </div>
+
+      <div class="final-cart-box">
+        <h3 data-i18n="cartTitle">Selected items</h3>
+        <ul class="cart-summary final-cart-list" id="finalCartList">
+          <li data-i18n="emptyCart">Your cart is empty</li>
+        </ul>
+
+        <div class="final-cart-actions">
+          <a class="secondary-button" href="#menu" data-i18n="addMoreItems">Add more items</a>
+          <a class="delivery-icon cart-address-action" href="#food-order" aria-label="Add delivery address" title="Add delivery address">⌂</a>
+          <a class="primary-button cart-address-action" href="#food-order" data-i18n="continueAddress">Continue to address</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="specials" id="specials">
+      <div class="specials-text">
+        <p class="eyebrow" data-i18n="specialEyebrow">House special</p>
+        <h2 data-i18n="specialTitle">Celebration cakes made your way</h2>
+        <p data-i18n="specialCopy">Choose your flavor, size, message, and finish. We prepare clean, beautiful cakes for birthdays, anniversaries, office parties, and family events.</p>
+      </div>
+      <div class="special-panel">
+        <h3 data-i18n="popularOrders">Popular Orders</h3>
+        <ul>
+          <li data-i18n="order1">Chocolate truffle cake</li>
+          <li data-i18n="order2">Butterscotch cream cake</li>
+          <li data-i18n="order3">Fresh fruit cake</li>
+          <li data-i18n="order4">Photo cake with message</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section custom-cake" id="custom-cake">
+      <div class="custom-cake-intro">
+        <p class="eyebrow" data-i18n="customCakeEyebrow">Create your cake</p>
+        <h2 data-i18n="customCakeTitle">Personalize your own cake</h2>
+        <p data-i18n="customCakeCopy">Choose the flavor, size, shape, message, and decoration style. Send us the details and our team will call you to confirm the final design and price.</p>
+      </div>
+
+      <form class="cake-form" action="mailto:orders@butterbeanscafe.com" method="post" enctype="text/plain">
+        <div class="form-grid">
+          <label>
+            <span data-i18n="customerName">Your name</span>
+            <input type="text" name="Customer name" placeholder="Enter your name" required>
+          </label>
+
+          <label>
+            <span data-i18n="customerPhone">Phone number</span>
+            <input type="tel" name="Phone number" placeholder="+91 98765 43210" required>
+          </label>
+
+          <label>
+            <span data-i18n="cakeFlavor">Cake flavor</span>
+            <select name="Cake flavor" required>
+              <option value="">Select flavor</option>
+              <option>Chocolate Truffle</option>
+              <option>Black Forest</option>
+              <option>Butterscotch</option>
+              <option>Vanilla</option>
+              <option>Red Velvet</option>
+              <option>Fresh Fruit</option>
+            </select>
+          </label>
+
+          <label>
+            <span data-i18n="cakeSize">Cake size</span>
+            <select name="Cake size" required>
+              <option value="">Select size</option>
+              <option>500 g</option>
+              <option>1 kg</option>
+              <option>1.5 kg</option>
+              <option>2 kg</option>
+              <option>3 kg or more</option>
+            </select>
+          </label>
+
+          <label>
+            <span data-i18n="cakeShape">Cake shape</span>
+            <select name="Cake shape">
+              <option>Round</option>
+              <option>Square</option>
+              <option>Heart</option>
+              <option>Number cake</option>
+              <option>Custom shape</option>
+            </select>
+          </label>
+
+          <label>
+            <span data-i18n="pickupDate">Pickup date</span>
+            <input type="date" name="Pickup date" required>
+          </label>
+
+          <label>
+            <span data-i18n="cakeDeliveryTime">Delivery time</span>
+            <input type="time" name="Cake delivery time">
+          </label>
+
+          <label class="full-width">
+            <span data-i18n="cakeMessage">Message on cake</span>
+            <input type="text" name="Cake message" placeholder="Happy Birthday, Congratulations, etc.">
+          </label>
+
+          <label class="full-width">
+            <span data-i18n="cakeDeliveryAddress">Delivery address</span>
+            <textarea name="Cake delivery address" rows="4" placeholder="House number, street, area, city, landmark"></textarea>
+          </label>
+
+          <label class="full-width">
+            <span data-i18n="designNotes">Design notes</span>
+            <textarea name="Design notes" rows="5" placeholder="Colors, theme, photo cake, toppings, eggless option, delivery details, or any special request"></textarea>
+          </label>
+        </div>
+
+        <button class="primary-button form-button" type="submit" data-i18n="sendCakeRequest">Send Cake Request</button>
+      </form>
+    </section>
+
+    <section class="section food-order" id="food-order" hidden>
+      <div class="food-order-intro">
+        <p class="eyebrow" data-i18n="foodOrderEyebrow">Delivery order</p>
+        <h2 data-i18n="foodOrderTitle">Add your address and order food</h2>
+        <p data-i18n="foodOrderCopy">Tell us what you want, where to deliver, and how to contact you. We will confirm your order by phone before preparing it.</p>
+      </div>
+
+      <form class="order-form" action="mailto:orders@butterbeanscafe.com" method="post" enctype="text/plain">
+        <div class="form-grid">
+          <label>
+            <span data-i18n="orderName">Your name</span>
+            <input type="text" name="Customer name" placeholder="Enter your name" required>
+          </label>
+
+          <label>
+            <span data-i18n="orderPhone">Phone number</span>
+            <input type="tel" name="Phone number" placeholder="+91 98765 43210" required>
+          </label>
+
+          <label class="full-width">
+            <span data-i18n="foodItems">Food items</span>
+            <textarea id="foodItemsInput" name="Food items" rows="4" placeholder="Pizza, french fries, sandwich, cake slice, cold coffee..." required></textarea>
+          </label>
+
+          <label>
+            <span data-i18n="orderQuantity">Quantity</span>
+            <input id="foodQuantityInput" type="text" name="Quantity" placeholder="Example: 2 pizzas, 1 fries" required>
+          </label>
+
+          <label>
+            <span data-i18n="deliveryTime">Preferred delivery time</span>
+            <input type="time" name="Preferred delivery time">
+          </label>
+
+          <label class="full-width">
+            <span data-i18n="deliveryAddress">Delivery address</span>
+            <textarea name="Delivery address" rows="4" placeholder="House number, street, area, city, landmark" required></textarea>
+          </label>
+
+          <label class="full-width">
+            <span data-i18n="deliveryNotes">Delivery notes</span>
+            <textarea name="Delivery notes" rows="3" placeholder="Payment preference, spice level, no onion, call before delivery, etc."></textarea>
+          </label>
+        </div>
+
+        <button class="secondary-button form-button" type="button" id="addFoodToCart" data-i18n="addFoodToCart">Add Food to Cart</button>
+        <button class="primary-button form-button" type="submit" data-i18n="sendFoodOrder">Send Food Order</button>
+      </form>
+    </section>
+
+    <section class="section party-hall" id="party-hall">
+      <div class="party-hall-intro">
+        <p class="eyebrow" data-i18n="partyEyebrow">Party hall</p>
+        <h2 data-i18n="partyTitle">Book our cafe party hall</h2>
+        <p data-i18n="partyCopy">Plan birthdays, small celebrations, office treats, and family gatherings with food from Butterbeans Cafe.</p>
+      </div>
+
+      <form class="party-form" action="mailto:orders@butterbeanscafe.com" method="post" enctype="text/plain">
+        <div class="form-grid">
+          <label>
+            <span data-i18n="partyName">Your name</span>
+            <input type="text" name="Booking name" placeholder="Enter your name" required>
+          </label>
+
+          <label>
+            <span data-i18n="partyPhone">Phone number</span>
+            <input type="tel" name="Phone number" placeholder="+91 98765 43210" required>
+          </label>
+
+          <label>
+            <span data-i18n="partyDate">Party date</span>
+            <input type="date" name="Party date" required>
+          </label>
+
+          <label>
+            <span data-i18n="partyTime">Party time</span>
+            <input type="time" name="Party time" required>
+          </label>
+
+          <label>
+            <span data-i18n="guestCount">Number of guests</span>
+            <input type="number" name="Number of guests" min="1" placeholder="25" required>
+          </label>
+
+          <label>
+            <span data-i18n="partyType">Party type</span>
+            <select name="Party type">
+              <option>Birthday</option>
+              <option>Family gathering</option>
+              <option>Office party</option>
+              <option>Friends meetup</option>
+              <option>Other celebration</option>
+            </select>
+          </label>
+
+          <label class="full-width">
+            <span data-i18n="partyFood">Food wanted for the party</span>
+            <textarea name="Party food" rows="4" placeholder="Pizza, fries, sandwiches, cake, pastries, cold coffee, snacks..." required></textarea>
+          </label>
+
+          <label class="full-width">
+            <span data-i18n="partyNotes">Decoration and special notes</span>
+            <textarea name="Party notes" rows="4" placeholder="Theme, cake table, balloons, music, seating, vegetarian options, budget..."></textarea>
+          </label>
+        </div>
+
+        <button class="primary-button form-button" type="submit" data-i18n="sendPartyBooking">Send Party Hall Booking</button>
+      </form>
+    </section>
+
+    <section class="section about-section" id="about">
+      <div>
+        <p class="eyebrow" data-i18n="aboutEyebrow">About us</p>
+        <h2 data-i18n="aboutTitle">Baked for friends, families, and everyday cravings.</h2>
+      </div>
+      <p data-i18n="aboutCopy">Butterbeans Cafe is a neighborhood bakery cafe focused on fresh preparation, dependable taste, and friendly service. Stop by for daily snacks or place an order for your next celebration.</p>
+    </section>
+
+    <section class="contact" id="contact">
+      <div>
+        <p class="eyebrow" data-i18n="contactEyebrow">Visit or order</p>
+        <h2 data-i18n="contactTitle">Contact Butterbeans Cafe</h2>
+        <p data-i18n="contactCopy">Call ahead for cakes, bulk orders, and party snacks.</p>
+      </div>
+
+      <div class="contact-grid">
+        <article>
+          <span data-i18n="phone">Phone</span>
+          <strong>+91 98765 43210</strong>
+        </article>
+        <article>
+          <span data-i18n="address">Address</span>
+          <strong data-i18n="addressValue">Main Road, Your City</strong>
+        </article>
+        <article>
+          <span data-i18n="email">Email</span>
+          <strong>orders@butterbeanscafe.com</strong>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p data-i18n="brand">Butterbeans Cafe</p>
+    <span data-i18n="footerCopy">Fresh bread, cakes, cookies, and snacks made daily.</span>
+  </footer>
+
+  <script>
+    const translations = {
+      en: {
+        brand: "Butterbeans Cafe",
+        navMenu: "Menu",
+        navSpecials: "Specials",
+        navCustomize: "Customize Cake",
+        navAbout: "About",
+        navContact: "Contact",
+        orderNow: "Order Now",
+        heroEyebrow: "Fresh from the oven every morning",
+        heroTagline: "For the people who live to eat",
+        heroCopy: "Soft breads, creamy cakes, crisp cookies, and celebration bakes made with warm service and honest ingredients.",
+        viewMenu: "View Menu",
+        todaysSpecials: "Today's Specials",
+        personalizeCake: "Personalize Cake",
+        storeHighlights: "Store highlights",
+        openDaily: "Open daily",
+        customCakes: "Custom Cakes",
+        customCakesSub: "Birthdays, weddings, parties",
+        freshSnacks: "Fresh Snacks",
+        freshSnacksSub: "Puffs, rolls, sandwiches",
+        couponEyebrow: "Have a coupon?",
+        couponTitle: "Enter your code for cafe offers",
+        couponLabel: "Coupon code",
+        applyCoupon: "Apply",
+        couponSuccess: "Coupon applied: 10% off on cakes and snacks.",
+        couponError: "Sorry, this coupon is not active. Try SWEET10.",
+        menuEyebrow: "Bakery favorites",
+        ourMenu: "Our Menu",
+        freshBread: "Fresh Bread",
+        freshBreadDesc: "Milk bread, brown bread, garlic loaf, buns, and pav.",
+        price35: "From ₹35",
+        chooseBread: "Choose bread",
+        breadOptionsEyebrow: "Bread counter",
+        breadOptionsTitle: "Pick your bread and toppings",
+        breadMilk: "Milk Bread",
+        breadBrown: "Brown Bread",
+        breadGarlic: "Garlic Loaf",
+        breadBun: "Soft Buns",
+        breadPav: "Pav",
+        sprinkleTitle: "Top sprinkle options",
+        sprinkleSugar: "Sugar sprinkle",
+        sprinkleChocolate: "Chocolate sprinkle",
+        sprinkleVanilla: "Vanilla sprinkle",
+        cartEyebrow: "Your cart",
+        cartTitle: "Selected items",
+        addToCart: "Add to Cart",
+        addFoodToCart: "Add Food to Cart",
+        addDeliveryAddress: "Add delivery address",
+        goFinalCart: "Go to Final Cart",
+        finalCartEyebrow: "Final cart",
+        finalCartTitle: "Review your order",
+        finalCartCopy: "Check your selected items, choose payment, then add your delivery address to complete the order request.",
+        emptyCart: "Your cart is empty",
+        addMoreItems: "Add more items",
+        continueAddress: "Continue to address",
+        paymentTitle: "Payment method",
+        cashOnDelivery: "Cash on Delivery",
+        payNowUpi: "Pay Now using UPI",
+        upiNote: "UPI payment will be confirmed by the cafe after your order details are received.",
+        noSprinkles: "No sprinkles",
+        cartSummaryText: "{bread} with {sprinkles}",
+        cakeCartText: "{cake}",
+        foodCartText: "{quantity} - {items}",
+        cakes: "Cakes",
+        cakesDesc: "Chocolate truffle, black forest, vanilla, red velvet, and fruit cake.",
+        price450: "From ₹450",
+        chooseCake: "Choose cake",
+        cakeOptionsEyebrow: "Cake counter",
+        cakeOptionsTitle: "Choose your cake type",
+        cakeChocolate: "Chocolate Truffle",
+        cakeBlackForest: "Black Forest",
+        cakeButterscotch: "Butterscotch",
+        cakeVanilla: "Vanilla Cream",
+        cakeRedVelvet: "Red Velvet",
+        cakeFruit: "Fresh Fruit Cake",
+        cakePhoto: "Photo Cake",
+        cakeEggless: "Eggless Cake",
+        personalizeSelectedCake: "Personalize selected cake",
+        cookies: "Cookies",
+        cookiesDesc: "Butter cookies, choco-chip, nankhatai, coconut, and rusk.",
+        price80: "From ₹80",
+        chooseCookies: "Choose cookies",
+        cookieOptionsEyebrow: "Cookie counter",
+        cookieOptionsTitle: "Choose your cookie type",
+        cookieButter: "Butter Cookies",
+        cookieChocoChip: "Choco-chip Cookies",
+        cookieNankhatai: "Nankhatai",
+        cookieCoconut: "Coconut Cookies",
+        cookieRusk: "Rusk",
+        cookieBrownie: "Brownie Cookies",
+        pizzas: "Pizzas",
+        pizzasDesc: "Cheesy slices, veggie toppings, paneer, corn, and cafe-style pizzas.",
+        price99: "From ₹99",
+        choosePizza: "Choose pizza",
+        pizzaOptionsEyebrow: "Pizza counter",
+        pizzaOptionsTitle: "Choose your pizza",
+        pizzaMargherita: "Margherita Pizza",
+        pizzaVeggie: "Veggie Delight Pizza",
+        pizzaPaneer: "Paneer Tikka Pizza",
+        pizzaCornCheese: "Corn Cheese Pizza",
+        pizzaSpicy: "Spicy Cafe Pizza",
+        pizzaFarmhouse: "Farmhouse Pizza",
+        sandwiches: "Sandwiches",
+        sandwichesDesc: "Grilled, veggie, cheese, paneer, and club sandwiches.",
+        price69: "From ₹69",
+        chooseSandwich: "Choose sandwich",
+        sandwichOptionsEyebrow: "Sandwich counter",
+        sandwichOptionsTitle: "Choose your sandwich",
+        sandwichVeg: "Veg Sandwich",
+        sandwichCheese: "Cheese Sandwich",
+        sandwichGrilled: "Grilled Sandwich",
+        sandwichPaneer: "Paneer Sandwich",
+        sandwichClub: "Club Sandwich",
+        sandwichCorn: "Corn Mayo Sandwich",
+        burgers: "Burgers",
+        burgersDesc: "Veg, cheese, paneer, crispy, and cafe-style loaded burgers.",
+        price89: "From ₹89",
+        chooseBurger: "Choose burger",
+        burgerOptionsEyebrow: "Burger counter",
+        burgerOptionsTitle: "Choose your burger",
+        burgerVeg: "Veg Burger",
+        burgerCheese: "Cheese Burger",
+        burgerPaneer: "Paneer Burger",
+        burgerCrispy: "Crispy Burger",
+        burgerLoaded: "Loaded Cafe Burger",
+        burgerAlooTikki: "Aloo Tikki Burger",
+        noodles: "Noodles",
+        noodlesDesc: "Veg noodles, schezwan noodles, hakka noodles, and cheesy noodles.",
+        price79: "From ₹79",
+        chooseNoodles: "Choose noodles",
+        noodleOptionsEyebrow: "Noodles counter",
+        noodleOptionsTitle: "Choose your noodles",
+        noodleVeg: "Veg Noodles",
+        noodleHakka: "Hakka Noodles",
+        noodleSchezwan: "Schezwan Noodles",
+        noodleCheese: "Cheese Noodles",
+        noodlePaneer: "Paneer Noodles",
+        noodleManchurian: "Manchurian Noodles",
+        specialEyebrow: "House special",
+        specialTitle: "Celebration cakes made your way",
+        specialCopy: "Choose your flavor, size, message, and finish. We prepare clean, beautiful cakes for birthdays, anniversaries, office parties, and family events.",
+        popularOrders: "Popular Orders",
+        order1: "Chocolate truffle cake",
+        order2: "Butterscotch cream cake",
+        order3: "Fresh fruit cake",
+        order4: "Photo cake with message",
+        customCakeEyebrow: "Create your cake",
+        customCakeTitle: "Personalize your own cake",
+        customCakeCopy: "Choose the flavor, size, shape, message, and decoration style. Send us the details and our team will call you to confirm the final design and price.",
+        customerName: "Your name",
+        customerPhone: "Phone number",
+        cakeFlavor: "Cake flavor",
+        cakeSize: "Cake size",
+        cakeShape: "Cake shape",
+        pickupDate: "Pickup date",
+        cakeDeliveryTime: "Delivery time",
+        cakeMessage: "Message on cake",
+        cakeDeliveryAddress: "Delivery address",
+        designNotes: "Design notes",
+        sendCakeRequest: "Send Cake Request",
+        foodOrderEyebrow: "Delivery order",
+        foodOrderTitle: "Add your address and order food",
+        foodOrderCopy: "Tell us what you want, where to deliver, and how to contact you. We will confirm your order by phone before preparing it.",
+        orderName: "Your name",
+        orderPhone: "Phone number",
+        foodItems: "Food items",
+        orderQuantity: "Quantity",
+        deliveryTime: "Preferred delivery time",
+        deliveryAddress: "Delivery address",
+        deliveryNotes: "Delivery notes",
+        sendFoodOrder: "Send Food Order",
+        partyEyebrow: "Party hall",
+        partyTitle: "Book our cafe party hall",
+        partyCopy: "Plan birthdays, small celebrations, office treats, and family gatherings with food from Butterbeans Cafe.",
+        partyName: "Your name",
+        partyPhone: "Phone number",
+        partyDate: "Party date",
+        partyTime: "Party time",
+        guestCount: "Number of guests",
+        partyType: "Party type",
+        partyFood: "Food wanted for the party",
+        partyNotes: "Decoration and special notes",
+        sendPartyBooking: "Send Party Hall Booking",
+        aboutEyebrow: "About us",
+        aboutTitle: "Baked for friends, families, and everyday cravings.",
+        aboutCopy: "Butterbeans Cafe is a neighborhood bakery cafe focused on fresh preparation, dependable taste, and friendly service. Stop by for daily snacks or place an order for your next celebration.",
+        contactEyebrow: "Visit or order",
+        contactTitle: "Contact Butterbeans Cafe",
+        contactCopy: "Call ahead for cakes, bulk orders, and party snacks.",
+        phone: "Phone",
+        address: "Address",
+        addressValue: "Main Road, Your City",
+        email: "Email",
+        footerCopy: "Fresh bread, cakes, cookies, and snacks made daily."
+      },
+      kn: {
+        brand: "ಬಟರ್‌ಬೀನ್ಸ್ ಕೆಫೆ",
+        navMenu: "ಮೆನು",
+        navSpecials: "ವಿಶೇಷಗಳು",
+        navCustomize: "ಕೇಕ್ ಕಸ್ಟಮೈಸ್ ಮಾಡಿ",
+        navAbout: "ನಮ್ಮ ಬಗ್ಗೆ",
+        navContact: "ಸಂಪರ್ಕ",
+        orderNow: "ಈಗ ಆರ್ಡರ್ ಮಾಡಿ",
+        heroEyebrow: "ಪ್ರತಿ ಬೆಳಿಗ್ಗೆ ಓವನ್‌ನಿಂದ ತಾಜಾ",
+        heroTagline: "ತಿನ್ನಲು ಬದುಕುವ ಜನರಿಗಾಗಿ",
+        heroCopy: "ಮೃದುವಾದ ಬ್ರೆಡ್, ಕ್ರೀಮಿ ಕೇಕ್, ಕ್ರಿಸ್ಪಿ ಕುಕೀಸ್ ಮತ್ತು ಸಂಭ್ರಮದ ಬೇಕ್‌ಗಳು ಪ್ರೀತಿಯ ಸೇವೆ ಮತ್ತು ಉತ್ತಮ ಪದಾರ್ಥಗಳಿಂದ.",
+        viewMenu: "ಮೆನು ನೋಡಿ",
+        todaysSpecials: "ಇಂದಿನ ವಿಶೇಷಗಳು",
+        personalizeCake: "ಕೇಕ್ ಪರ್ಸನಲೈಸ್ ಮಾಡಿ",
+        storeHighlights: "ಅಂಗಡಿ ವೈಶಿಷ್ಟ್ಯಗಳು",
+        openDaily: "ಪ್ರತಿದಿನ ತೆರೆದಿದೆ",
+        customCakes: "ಕಸ್ಟಮ್ ಕೇಕ್‌ಗಳು",
+        customCakesSub: "ಹುಟ್ಟುಹಬ್ಬ, ಮದುವೆ, ಪಾರ್ಟಿಗಳು",
+        freshSnacks: "ತಾಜಾ ಸ್ನ್ಯಾಕ್ಸ್",
+        freshSnacksSub: "ಪಫ್‌ಗಳು, ರೋಲ್‌ಗಳು, ಸ್ಯಾಂಡ್‌ವಿಚ್‌ಗಳು",
+        couponEyebrow: "ಕೂಪನ್ ಇದೆಯೇ?",
+        couponTitle: "ಕೆಫೆ ಆಫರ್‌ಗಳಿಗೆ ನಿಮ್ಮ ಕೋಡ್ ನಮೂದಿಸಿ",
+        couponLabel: "ಕೂಪನ್ ಕೋಡ್",
+        applyCoupon: "ಅನ್ವಯಿಸಿ",
+        couponSuccess: "ಕೂಪನ್ ಅನ್ವಯಿಸಲಾಗಿದೆ: ಕೇಕ್ ಮತ್ತು ಸ್ನ್ಯಾಕ್ಸ್ ಮೇಲೆ 10% ರಿಯಾಯಿತಿ.",
+        couponError: "ಕ್ಷಮಿಸಿ, ಈ ಕೂಪನ್ ಸಕ್ರಿಯವಾಗಿಲ್ಲ. SWEET10 ಪ್ರಯತ್ನಿಸಿ.",
+        menuEyebrow: "ಬೇಕರಿ ಮೆಚ್ಚಿನವುಗಳು",
+        ourMenu: "ನಮ್ಮ ಮೆನು",
+        freshBread: "ತಾಜಾ ಬ್ರೆಡ್",
+        freshBreadDesc: "ಮಿಲ್ಕ್ ಬ್ರೆಡ್, ಬ್ರೌನ್ ಬ್ರೆಡ್, ಗಾರ್ಲಿಕ್ ಲೋಫ್, ಬನ್‌ಗಳು ಮತ್ತು ಪಾವ್.",
+        price35: "₹35 ರಿಂದ",
+        chooseBread: "ಬ್ರೆಡ್ ಆಯ್ಕೆಮಾಡಿ",
+        breadOptionsEyebrow: "ಬ್ರೆಡ್ ಕೌಂಟರ್",
+        breadOptionsTitle: "ನಿಮ್ಮ ಬ್ರೆಡ್ ಮತ್ತು ಟಾಪಿಂಗ್ ಆಯ್ಕೆಮಾಡಿ",
+        breadMilk: "ಮಿಲ್ಕ್ ಬ್ರೆಡ್",
+        breadBrown: "ಬ್ರೌನ್ ಬ್ರೆಡ್",
+        breadGarlic: "ಗಾರ್ಲಿಕ್ ಲೋಫ್",
+        breadBun: "ಸಾಫ್ಟ್ ಬನ್‌ಗಳು",
+        breadPav: "ಪಾವ್",
+        sprinkleTitle: "ಮೇಲಿನ ಸ್ಪ್ರಿಂಕಲ್ ಆಯ್ಕೆಗಳು",
+        sprinkleSugar: "ಸಕ್ಕರೆ ಸ್ಪ್ರಿಂಕಲ್",
+        sprinkleChocolate: "ಚಾಕೊಲೇಟ್ ಸ್ಪ್ರಿಂಕಲ್",
+        sprinkleVanilla: "ವೆನಿಲ್ಲಾ ಸ್ಪ್ರಿಂಕಲ್",
+        cartEyebrow: "ನಿಮ್ಮ ಕಾರ್ಟ್",
+        cartTitle: "ಆಯ್ಕೆ ಮಾಡಿದ ಐಟಂಗಳು",
+        addToCart: "ಕಾರ್ಟ್‌ಗೆ ಸೇರಿಸಿ",
+        addFoodToCart: "ಆಹಾರವನ್ನು ಕಾರ್ಟ್‌ಗೆ ಸೇರಿಸಿ",
+        addDeliveryAddress: "ಡೆಲಿವರಿ ವಿಳಾಸ ಸೇರಿಸಿ",
+        goFinalCart: "ಫೈನಲ್ ಕಾರ್ಟ್‌ಗೆ ಹೋಗಿ",
+        finalCartEyebrow: "ಫೈನಲ್ ಕಾರ್ಟ್",
+        finalCartTitle: "ನಿಮ್ಮ ಆರ್ಡರ್ ಪರಿಶೀಲಿಸಿ",
+        finalCartCopy: "ಆಯ್ಕೆ ಮಾಡಿದ ಐಟಂಗಳನ್ನು ಪರಿಶೀಲಿಸಿ, ಪಾವತಿ ಆಯ್ಕೆಮಾಡಿ, ನಂತರ ಆರ್ಡರ್ ವಿನಂತಿ ಪೂರ್ಣಗೊಳಿಸಲು ಡೆಲಿವರಿ ವಿಳಾಸ ಸೇರಿಸಿ.",
+        emptyCart: "ನಿಮ್ಮ ಕಾರ್ಟ್ ಖಾಲಿಯಾಗಿದೆ",
+        addMoreItems: "ಇನ್ನಷ್ಟು ಐಟಂ ಸೇರಿಸಿ",
+        continueAddress: "ವಿಳಾಸಕ್ಕೆ ಮುಂದುವರಿಸಿ",
+        paymentTitle: "ಪಾವತಿ ವಿಧಾನ",
+        cashOnDelivery: "ಕ್ಯಾಶ್ ಆನ್ ಡೆಲಿವರಿ",
+        payNowUpi: "UPI ಬಳಸಿ ಈಗ ಪಾವತಿಸಿ",
+        upiNote: "ನಿಮ್ಮ ಆರ್ಡರ್ ವಿವರಗಳು ಬಂದ ನಂತರ ಕೆಫೆ UPI ಪಾವತಿಯನ್ನು ದೃಢೀಕರಿಸುತ್ತದೆ.",
+        noSprinkles: "ಸ್ಪ್ರಿಂಕಲ್ ಇಲ್ಲ",
+        cartSummaryText: "{bread} ಜೊತೆಗೆ {sprinkles}",
+        cakeCartText: "{cake}",
+        foodCartText: "{quantity} - {items}",
+        cakes: "ಕೇಕ್‌ಗಳು",
+        cakesDesc: "ಚಾಕೊಲೇಟ್ ಟ್ರಫಲ್, ಬ್ಲ್ಯಾಕ್ ಫಾರೆಸ್ಟ್, ವೆನಿಲ್ಲಾ, ರೆಡ್ ವೆಲ್ವೆಟ್ ಮತ್ತು ಫ್ರೂಟ್ ಕೇಕ್.",
+        price450: "₹450 ರಿಂದ",
+        chooseCake: "ಕೇಕ್ ಆಯ್ಕೆಮಾಡಿ",
+        cakeOptionsEyebrow: "ಕೇಕ್ ಕೌಂಟರ್",
+        cakeOptionsTitle: "ನಿಮ್ಮ ಕೇಕ್ ಪ್ರಕಾರ ಆಯ್ಕೆಮಾಡಿ",
+        cakeChocolate: "ಚಾಕೊಲೇಟ್ ಟ್ರಫಲ್",
+        cakeBlackForest: "ಬ್ಲ್ಯಾಕ್ ಫಾರೆಸ್ಟ್",
+        cakeButterscotch: "ಬಟರ್‌ಸ್ಕಾಚ್",
+        cakeVanilla: "ವೆನಿಲ್ಲಾ ಕ್ರೀಮ್",
+        cakeRedVelvet: "ರೆಡ್ ವೆಲ್ವೆಟ್",
+        cakeFruit: "ತಾಜಾ ಫ್ರೂಟ್ ಕೇಕ್",
+        cakePhoto: "ಫೋಟೋ ಕೇಕ್",
+        cakeEggless: "ಎಗ್‌ಲೆಸ್ ಕೇಕ್",
+        personalizeSelectedCake: "ಆಯ್ಕೆ ಮಾಡಿದ ಕೇಕ್ ಪರ್ಸನಲೈಸ್ ಮಾಡಿ",
+        cookies: "ಕುಕೀಸ್",
+        cookiesDesc: "ಬಟರ್ ಕುಕೀಸ್, ಚೋಕೋ-ಚಿಪ್, ನಾನ್‌ಖತಾಯಿ, ಕೋಕೋನಟ್ ಮತ್ತು ರಸ್ಕ್.",
+        price80: "₹80 ರಿಂದ",
+        chooseCookies: "ಕುಕೀಸ್ ಆಯ್ಕೆಮಾಡಿ",
+        cookieOptionsEyebrow: "ಕುಕೀ ಕೌಂಟರ್",
+        cookieOptionsTitle: "ನಿಮ್ಮ ಕುಕೀ ಪ್ರಕಾರ ಆಯ್ಕೆಮಾಡಿ",
+        cookieButter: "ಬಟರ್ ಕುಕೀಸ್",
+        cookieChocoChip: "ಚೋಕೋ-ಚಿಪ್ ಕುಕೀಸ್",
+        cookieNankhatai: "ನಾನ್‌ಖತಾಯಿ",
+        cookieCoconut: "ಕೋಕೋನಟ್ ಕುಕೀಸ್",
+        cookieRusk: "ರಸ್ಕ್",
+        cookieBrownie: "ಬ್ರೌನಿ ಕುಕೀಸ್",
+        pizzas: "ಪಿಜ್ಜಾಗಳು",
+        pizzasDesc: "ಚೀಸಿ ಸ್ಲೈಸ್‌ಗಳು, ವೆಜ್ ಟಾಪಿಂಗ್‌ಗಳು, ಪನೀರ್, ಕಾರ್ನ್ ಮತ್ತು ಕೆಫೆ-ಸ್ಟೈಲ್ ಪಿಜ್ಜಾಗಳು.",
+        price99: "₹99 ರಿಂದ",
+        choosePizza: "ಪಿಜ್ಜಾ ಆಯ್ಕೆಮಾಡಿ",
+        pizzaOptionsEyebrow: "ಪಿಜ್ಜಾ ಕೌಂಟರ್",
+        pizzaOptionsTitle: "ನಿಮ್ಮ ಪಿಜ್ಜಾ ಆಯ್ಕೆಮಾಡಿ",
+        pizzaMargherita: "ಮಾರ್ಗರಿಟಾ ಪಿಜ್ಜಾ",
+        pizzaVeggie: "ವೆಜ್ಜಿ ಡಿಲೈಟ್ ಪಿಜ್ಜಾ",
+        pizzaPaneer: "ಪನೀರ್ ಟಿಕ್ಕಾ ಪಿಜ್ಜಾ",
+        pizzaCornCheese: "ಕಾರ್ನ್ ಚೀಸ್ ಪಿಜ್ಜಾ",
+        pizzaSpicy: "ಸ್ಪೈಸಿ ಕೆಫೆ ಪಿಜ್ಜಾ",
+        pizzaFarmhouse: "ಫಾರ್ಮ್‌ಹೌಸ್ ಪಿಜ್ಜಾ",
+        sandwiches: "ಸ್ಯಾಂಡ್‌ವಿಚ್‌ಗಳು",
+        sandwichesDesc: "ಗ್ರಿಲ್ಡ್, ವೆಜ್, ಚೀಸ್, ಪನೀರ್ ಮತ್ತು ಕ್ಲಬ್ ಸ್ಯಾಂಡ್‌ವಿಚ್‌ಗಳು.",
+        price69: "₹69 ರಿಂದ",
+        chooseSandwich: "ಸ್ಯಾಂಡ್‌ವಿಚ್ ಆಯ್ಕೆಮಾಡಿ",
+        sandwichOptionsEyebrow: "ಸ್ಯಾಂಡ್‌ವಿಚ್ ಕೌಂಟರ್",
+        sandwichOptionsTitle: "ನಿಮ್ಮ ಸ್ಯಾಂಡ್‌ವಿಚ್ ಆಯ್ಕೆಮಾಡಿ",
+        sandwichVeg: "ವೆಜ್ ಸ್ಯಾಂಡ್‌ವಿಚ್",
+        sandwichCheese: "ಚೀಸ್ ಸ್ಯಾಂಡ್‌ವಿಚ್",
+        sandwichGrilled: "ಗ್ರಿಲ್ಡ್ ಸ್ಯಾಂಡ್‌ವಿಚ್",
+        sandwichPaneer: "ಪನೀರ್ ಸ್ಯಾಂಡ್‌ವಿಚ್",
+        sandwichClub: "ಕ್ಲಬ್ ಸ್ಯಾಂಡ್‌ವಿಚ್",
+        sandwichCorn: "ಕಾರ್ನ್ ಮೇಯೋ ಸ್ಯಾಂಡ್‌ವಿಚ್",
+        burgers: "ಬರ್ಗರ್‌ಗಳು",
+        burgersDesc: "ವೆಜ್, ಚೀಸ್, ಪನೀರ್, ಕ್ರಿಸ್ಪಿ ಮತ್ತು ಕೆಫೆ-ಸ್ಟೈಲ್ ಲೋಡೆಡ್ ಬರ್ಗರ್‌ಗಳು.",
+        price89: "₹89 ರಿಂದ",
+        chooseBurger: "ಬರ್ಗರ್ ಆಯ್ಕೆಮಾಡಿ",
+        burgerOptionsEyebrow: "ಬರ್ಗರ್ ಕೌಂಟರ್",
+        burgerOptionsTitle: "ನಿಮ್ಮ ಬರ್ಗರ್ ಆಯ್ಕೆಮಾಡಿ",
+        burgerVeg: "ವೆಜ್ ಬರ್ಗರ್",
+        burgerCheese: "ಚೀಸ್ ಬರ್ಗರ್",
+        burgerPaneer: "ಪನೀರ್ ಬರ್ಗರ್",
+        burgerCrispy: "ಕ್ರಿಸ್ಪಿ ಬರ್ಗರ್",
+        burgerLoaded: "ಲೋಡೆಡ್ ಕೆಫೆ ಬರ್ಗರ್",
+        burgerAlooTikki: "ಆಲೂ ಟಿಕ್ಕಿ ಬರ್ಗರ್",
+        noodles: "ನೂಡಲ್ಸ್",
+        noodlesDesc: "ವೆಜ್ ನೂಡಲ್ಸ್, ಶೆಜ್ವಾನ್ ನೂಡಲ್ಸ್, ಹಕ್ಕಾ ನೂಡಲ್ಸ್ ಮತ್ತು ಚೀಸಿ ನೂಡಲ್ಸ್.",
+        price79: "₹79 ರಿಂದ",
+        chooseNoodles: "ನೂಡಲ್ಸ್ ಆಯ್ಕೆಮಾಡಿ",
+        noodleOptionsEyebrow: "ನೂಡಲ್ಸ್ ಕೌಂಟರ್",
+        noodleOptionsTitle: "ನಿಮ್ಮ ನೂಡಲ್ಸ್ ಆಯ್ಕೆಮಾಡಿ",
+        noodleVeg: "ವೆಜ್ ನೂಡಲ್ಸ್",
+        noodleHakka: "ಹಕ್ಕಾ ನೂಡಲ್ಸ್",
+        noodleSchezwan: "ಶೆಜ್ವಾನ್ ನೂಡಲ್ಸ್",
+        noodleCheese: "ಚೀಸ್ ನೂಡಲ್ಸ್",
+        noodlePaneer: "ಪನೀರ್ ನೂಡಲ್ಸ್",
+        noodleManchurian: "ಮಂಚೂರಿಯನ್ ನೂಡಲ್ಸ್",
+        specialEyebrow: "ಮನೆ ವಿಶೇಷ",
+        specialTitle: "ನಿಮ್ಮ ಇಷ್ಟದ ಸಂಭ್ರಮದ ಕೇಕ್‌ಗಳು",
+        specialCopy: "ನಿಮ್ಮ ಫ್ಲೇವರ್, ಗಾತ್ರ, ಸಂದೇಶ ಮತ್ತು ಫಿನಿಷ್ ಆಯ್ಕೆಮಾಡಿ. ಹುಟ್ಟುಹಬ್ಬ, ವಾರ್ಷಿಕೋತ್ಸವ, ಆಫೀಸ್ ಪಾರ್ಟಿ ಮತ್ತು ಕುಟುಂಬ ಕಾರ್ಯಕ್ರಮಗಳಿಗೆ ಸುಂದರವಾದ ಕೇಕ್‌ಗಳನ್ನು ತಯಾರಿಸುತ್ತೇವೆ.",
+        popularOrders: "ಜನಪ್ರಿಯ ಆರ್ಡರ್‌ಗಳು",
+        order1: "ಚಾಕೊಲೇಟ್ ಟ್ರಫಲ್ ಕೇಕ್",
+        order2: "ಬಟರ್‌ಸ್ಕಾಚ್ ಕ್ರೀಮ್ ಕೇಕ್",
+        order3: "ತಾಜಾ ಫ್ರೂಟ್ ಕೇಕ್",
+        order4: "ಸಂದೇಶದೊಂದಿಗೆ ಫೋಟೋ ಕೇಕ್",
+        customCakeEyebrow: "ನಿಮ್ಮ ಕೇಕ್ ರಚಿಸಿ",
+        customCakeTitle: "ನಿಮ್ಮ ಸ್ವಂತ ಕೇಕ್ ಪರ್ಸನಲೈಸ್ ಮಾಡಿ",
+        customCakeCopy: "ಫ್ಲೇವರ್, ಗಾತ್ರ, ಆಕಾರ, ಸಂದೇಶ ಮತ್ತು ಅಲಂಕಾರ ಶೈಲಿಯನ್ನು ಆಯ್ಕೆಮಾಡಿ. ವಿವರಗಳನ್ನು ಕಳುಹಿಸಿ, ಅಂತಿಮ ವಿನ್ಯಾಸ ಮತ್ತು ಬೆಲೆಯನ್ನು ದೃಢೀಕರಿಸಲು ನಮ್ಮ ತಂಡ ನಿಮಗೆ ಕರೆ ಮಾಡುತ್ತದೆ.",
+        customerName: "ನಿಮ್ಮ ಹೆಸರು",
+        customerPhone: "ಫೋನ್ ಸಂಖ್ಯೆ",
+        cakeFlavor: "ಕೇಕ್ ಫ್ಲೇವರ್",
+        cakeSize: "ಕೇಕ್ ಗಾತ್ರ",
+        cakeShape: "ಕೇಕ್ ಆಕಾರ",
+        pickupDate: "ಪಿಕಪ್ ದಿನಾಂಕ",
+        cakeDeliveryTime: "ಡೆಲಿವರಿ ಸಮಯ",
+        cakeMessage: "ಕೇಕ್ ಮೇಲಿನ ಸಂದೇಶ",
+        cakeDeliveryAddress: "ಡೆಲಿವರಿ ವಿಳಾಸ",
+        designNotes: "ಡಿಸೈನ್ ವಿವರಗಳು",
+        sendCakeRequest: "ಕೇಕ್ ವಿನಂತಿ ಕಳುಹಿಸಿ",
+        foodOrderEyebrow: "ಡೆಲಿವರಿ ಆರ್ಡರ್",
+        foodOrderTitle: "ನಿಮ್ಮ ವಿಳಾಸ ಸೇರಿಸಿ ಮತ್ತು ಆಹಾರ ಆರ್ಡರ್ ಮಾಡಿ",
+        foodOrderCopy: "ನಿಮಗೆ ಬೇಕಾದ ಆಹಾರ, ಡೆಲಿವರಿ ವಿಳಾಸ ಮತ್ತು ಸಂಪರ್ಕ ವಿವರಗಳನ್ನು ತಿಳಿಸಿ. ತಯಾರಿಸುವ ಮೊದಲು ನಾವು ಫೋನ್ ಮೂಲಕ ಆರ್ಡರ್ ದೃಢೀಕರಿಸುತ್ತೇವೆ.",
+        orderName: "ನಿಮ್ಮ ಹೆಸರು",
+        orderPhone: "ಫೋನ್ ಸಂಖ್ಯೆ",
+        foodItems: "ಆಹಾರ ಐಟಂಗಳು",
+        orderQuantity: "ಪ್ರಮಾಣ",
+        deliveryTime: "ಇಷ್ಟದ ಡೆಲಿವರಿ ಸಮಯ",
+        deliveryAddress: "ಡೆಲಿವರಿ ವಿಳಾಸ",
+        deliveryNotes: "ಡೆಲಿವರಿ ಟಿಪ್ಪಣಿಗಳು",
+        sendFoodOrder: "ಆಹಾರ ಆರ್ಡರ್ ಕಳುಹಿಸಿ",
+        partyEyebrow: "ಪಾರ್ಟಿ ಹಾಲ್",
+        partyTitle: "ನಮ್ಮ ಕೆಫೆ ಪಾರ್ಟಿ ಹಾಲ್ ಬುಕ್ ಮಾಡಿ",
+        partyCopy: "ಹುಟ್ಟುಹಬ್ಬ, ಸಣ್ಣ ಸಂಭ್ರಮ, ಆಫೀಸ್ ಟ್ರೀಟ್ ಮತ್ತು ಕುಟುಂಬ ಕೂಟಗಳಿಗೆ ಬಟರ್‌ಬೀನ್ಸ್ ಕೆಫೆಯ ಆಹಾರದೊಂದಿಗೆ ಯೋಜಿಸಿ.",
+        partyName: "ನಿಮ್ಮ ಹೆಸರು",
+        partyPhone: "ಫೋನ್ ಸಂಖ್ಯೆ",
+        partyDate: "ಪಾರ್ಟಿ ದಿನಾಂಕ",
+        partyTime: "ಪಾರ್ಟಿ ಸಮಯ",
+        guestCount: "ಅತಿಥಿಗಳ ಸಂಖ್ಯೆ",
+        partyType: "ಪಾರ್ಟಿ ಪ್ರಕಾರ",
+        partyFood: "ಪಾರ್ಟಿಗೆ ಬೇಕಾದ ಆಹಾರ",
+        partyNotes: "ಅಲಂಕಾರ ಮತ್ತು ವಿಶೇಷ ಟಿಪ್ಪಣಿಗಳು",
+        sendPartyBooking: "ಪಾರ್ಟಿ ಹಾಲ್ ಬುಕ್ಕಿಂಗ್ ಕಳುಹಿಸಿ",
+        aboutEyebrow: "ನಮ್ಮ ಬಗ್ಗೆ",
+        aboutTitle: "ಸ್ನೇಹಿತರು, ಕುಟುಂಬಗಳು ಮತ್ತು ದಿನನಿತ್ಯದ ರುಚಿಗೆ ಬೇಕ್ ಮಾಡಲಾಗಿದೆ.",
+        aboutCopy: "ಬಟರ್‌ಬೀನ್ಸ್ ಕೆಫೆ ತಾಜಾ ತಯಾರಿ, ನಂಬಿಕೆಯ ರುಚಿ ಮತ್ತು ಸ್ನೇಹಪರ ಸೇವೆಯ ಮೇಲೆ ಗಮನ ಹರಿಸುವ ನಿಮ್ಮ ಸಮೀಪದ ಬೇಕರಿ ಕೆಫೆ. ದಿನನಿತ್ಯದ ಸ್ನ್ಯಾಕ್ಸ್‌ಗಾಗಿ ಬನ್ನಿ ಅಥವಾ ನಿಮ್ಮ ಮುಂದಿನ ಸಂಭ್ರಮಕ್ಕೆ ಆರ್ಡರ್ ಮಾಡಿ.",
+        contactEyebrow: "ಬನ್ನಿ ಅಥವಾ ಆರ್ಡರ್ ಮಾಡಿ",
+        contactTitle: "ಬಟರ್‌ಬೀನ್ಸ್ ಕೆಫೆ ಸಂಪರ್ಕಿಸಿ",
+        contactCopy: "ಕೇಕ್‌ಗಳು, ಬಲ್ಕ್ ಆರ್ಡರ್‌ಗಳು ಮತ್ತು ಪಾರ್ಟಿ ಸ್ನ್ಯಾಕ್ಸ್‌ಗಾಗಿ ಮುಂಚಿತವಾಗಿ ಕರೆ ಮಾಡಿ.",
+        phone: "ಫೋನ್",
+        address: "ವಿಳಾಸ",
+        addressValue: "ಮೇನ್ ರೋಡ್, ನಿಮ್ಮ ನಗರ",
+        email: "ಇಮೇಲ್",
+        footerCopy: "ತಾಜಾ ಬ್ರೆಡ್, ಕೇಕ್, ಕುಕೀಸ್ ಮತ್ತು ಸ್ನ್ಯಾಕ್ಸ್ ಪ್ರತಿದಿನ ತಯಾರಿಸಲಾಗುತ್ತದೆ."
+      },
+      hi: {
+        brand: "बटरबीन्स कैफे",
+        navMenu: "मेनू",
+        navSpecials: "स्पेशल",
+        navCustomize: "केक कस्टमाइज़ करें",
+        navAbout: "हमारे बारे में",
+        navContact: "संपर्क",
+        orderNow: "अभी ऑर्डर करें",
+        heroEyebrow: "हर सुबह ओवन से ताज़ा",
+        heroTagline: "उन लोगों के लिए जो खाने के लिए जीते हैं",
+        heroCopy: "नरम ब्रेड, क्रीमी केक, कुरकुरी कुकीज़ और सेलिब्रेशन बेक्स, अच्छी सामग्री और प्यार भरी सेवा के साथ.",
+        viewMenu: "मेनू देखें",
+        todaysSpecials: "आज के स्पेशल",
+        personalizeCake: "केक पर्सनलाइज़ करें",
+        storeHighlights: "स्टोर हाइलाइट्स",
+        openDaily: "रोज़ खुला",
+        customCakes: "कस्टम केक",
+        customCakesSub: "जन्मदिन, शादी, पार्टियां",
+        freshSnacks: "ताज़े स्नैक्स",
+        freshSnacksSub: "पफ, रोल, सैंडविच",
+        couponEyebrow: "कूपन है?",
+        couponTitle: "कैफे ऑफर के लिए अपना कोड डालें",
+        couponLabel: "कूपन कोड",
+        applyCoupon: "लागू करें",
+        couponSuccess: "कूपन लागू हुआ: केक और स्नैक्स पर 10% छूट.",
+        couponError: "माफ करें, यह कूपन एक्टिव नहीं है. SWEET10 आज़माएं.",
+        menuEyebrow: "बेकरी पसंदीदा",
+        ourMenu: "हमारा मेनू",
+        freshBread: "ताज़ी ब्रेड",
+        freshBreadDesc: "मिल्क ब्रेड, ब्राउन ब्रेड, गार्लिक लोफ, बन और पाव.",
+        price35: "₹35 से",
+        chooseBread: "ब्रेड चुनें",
+        breadOptionsEyebrow: "ब्रेड काउंटर",
+        breadOptionsTitle: "अपनी ब्रेड और टॉपिंग चुनें",
+        breadMilk: "मिल्क ब्रेड",
+        breadBrown: "ब्राउन ब्रेड",
+        breadGarlic: "गार्लिक लोफ",
+        breadBun: "सॉफ्ट बन",
+        breadPav: "पाव",
+        sprinkleTitle: "ऊपर की स्प्रिंकल पसंद",
+        sprinkleSugar: "शुगर स्प्रिंकल",
+        sprinkleChocolate: "चॉकलेट स्प्रिंकल",
+        sprinkleVanilla: "वनीला स्प्रिंकल",
+        cartEyebrow: "आपका कार्ट",
+        cartTitle: "चुने हुए आइटम",
+        addToCart: "कार्ट में जोड़ें",
+        addFoodToCart: "फूड कार्ट में जोड़ें",
+        addDeliveryAddress: "डिलीवरी पता जोड़ें",
+        goFinalCart: "फाइनल कार्ट पर जाएं",
+        finalCartEyebrow: "फाइनल कार्ट",
+        finalCartTitle: "अपना ऑर्डर देखें",
+        finalCartCopy: "अपने चुने हुए आइटम देखें, पेमेंट चुनें, फिर ऑर्डर रिक्वेस्ट पूरी करने के लिए डिलीवरी पता जोड़ें.",
+        emptyCart: "आपका कार्ट खाली है",
+        addMoreItems: "और आइटम जोड़ें",
+        continueAddress: "पते पर जारी रखें",
+        paymentTitle: "पेमेंट तरीका",
+        cashOnDelivery: "कैश ऑन डिलीवरी",
+        payNowUpi: "UPI से अभी भुगतान करें",
+        upiNote: "आपके ऑर्डर विवरण मिलने के बाद कैफे UPI पेमेंट कन्फर्म करेगा.",
+        noSprinkles: "कोई स्प्रिंकल नहीं",
+        cartSummaryText: "{bread} के साथ {sprinkles}",
+        cakeCartText: "{cake}",
+        foodCartText: "{quantity} - {items}",
+        cakes: "केक",
+        cakesDesc: "चॉकलेट ट्रफल, ब्लैक फॉरेस्ट, वनीला, रेड वेलवेट और फ्रूट केक.",
+        price450: "₹450 से",
+        chooseCake: "केक चुनें",
+        cakeOptionsEyebrow: "केक काउंटर",
+        cakeOptionsTitle: "अपना केक प्रकार चुनें",
+        cakeChocolate: "चॉकलेट ट्रफल",
+        cakeBlackForest: "ब्लैक फॉरेस्ट",
+        cakeButterscotch: "बटरस्कॉच",
+        cakeVanilla: "वनीला क्रीम",
+        cakeRedVelvet: "रेड वेलवेट",
+        cakeFruit: "ताज़ा फ्रूट केक",
+        cakePhoto: "फोटो केक",
+        cakeEggless: "एगलेस केक",
+        personalizeSelectedCake: "चुने हुए केक को पर्सनलाइज़ करें",
+        cookies: "कुकीज़",
+        cookiesDesc: "बटर कुकीज़, चोको-चिप, नानखटाई, नारियल और रस्क.",
+        price80: "₹80 से",
+        chooseCookies: "कुकीज़ चुनें",
+        cookieOptionsEyebrow: "कुकी काउंटर",
+        cookieOptionsTitle: "अपनी कुकी प्रकार चुनें",
+        cookieButter: "बटर कुकीज़",
+        cookieChocoChip: "चोको-चिप कुकीज़",
+        cookieNankhatai: "नानखटाई",
+        cookieCoconut: "नारियल कुकीज़",
+        cookieRusk: "रस्क",
+        cookieBrownie: "ब्राउनी कुकीज़",
+        pizzas: "पिज़्ज़ा",
+        pizzasDesc: "चीजी स्लाइस, वेज टॉपिंग, पनीर, कॉर्न और कैफे-स्टाइल पिज़्ज़ा.",
+        price99: "₹99 से",
+        choosePizza: "पिज़्ज़ा चुनें",
+        pizzaOptionsEyebrow: "पिज़्ज़ा काउंटर",
+        pizzaOptionsTitle: "अपना पिज़्ज़ा चुनें",
+        pizzaMargherita: "मार्घेरिटा पिज़्ज़ा",
+        pizzaVeggie: "वेजी डिलाइट पिज़्ज़ा",
+        pizzaPaneer: "पनीर टिक्का पिज़्ज़ा",
+        pizzaCornCheese: "कॉर्न चीज़ पिज़्ज़ा",
+        pizzaSpicy: "स्पाइसी कैफे पिज़्ज़ा",
+        pizzaFarmhouse: "फार्महाउस पिज़्ज़ा",
+        sandwiches: "सैंडविच",
+        sandwichesDesc: "ग्रिल्ड, वेज, चीज़, पनीर और क्लब सैंडविच.",
+        price69: "₹69 से",
+        chooseSandwich: "सैंडविच चुनें",
+        sandwichOptionsEyebrow: "सैंडविच काउंटर",
+        sandwichOptionsTitle: "अपना सैंडविच चुनें",
+        sandwichVeg: "वेज सैंडविच",
+        sandwichCheese: "चीज़ सैंडविच",
+        sandwichGrilled: "ग्रिल्ड सैंडविच",
+        sandwichPaneer: "पनीर सैंडविच",
+        sandwichClub: "क्लब सैंडविच",
+        sandwichCorn: "कॉर्न मेयो सैंडविच",
+        burgers: "बर्गर",
+        burgersDesc: "वेज, चीज़, पनीर, क्रिस्पी और कैफे-स्टाइल लोडेड बर्गर.",
+        price89: "₹89 से",
+        chooseBurger: "बर्गर चुनें",
+        burgerOptionsEyebrow: "बर्गर काउंटर",
+        burgerOptionsTitle: "अपना बर्गर चुनें",
+        burgerVeg: "वेज बर्गर",
+        burgerCheese: "चीज़ बर्गर",
+        burgerPaneer: "पनीर बर्गर",
+        burgerCrispy: "क्रिस्पी बर्गर",
+        burgerLoaded: "लोडेड कैफे बर्गर",
+        burgerAlooTikki: "आलू टिक्की बर्गर",
+        noodles: "नूडल्स",
+        noodlesDesc: "वेज नूडल्स, शेज़वान नूडल्स, हक्का नूडल्स और चीज़ी नूडल्स.",
+        price79: "₹79 से",
+        chooseNoodles: "नूडल्स चुनें",
+        noodleOptionsEyebrow: "नूडल्स काउंटर",
+        noodleOptionsTitle: "अपने नूडल्स चुनें",
+        noodleVeg: "वेज नूडल्स",
+        noodleHakka: "हक्का नूडल्स",
+        noodleSchezwan: "शेज़वान नूडल्स",
+        noodleCheese: "चीज़ नूडल्स",
+        noodlePaneer: "पनीर नूडल्स",
+        noodleManchurian: "मंचूरियन नूडल्स",
+        specialEyebrow: "हाउस स्पेशल",
+        specialTitle: "आपकी पसंद के सेलिब्रेशन केक",
+        specialCopy: "अपना फ्लेवर, साइज, मैसेज और फिनिश चुनें. हम जन्मदिन, सालगिरह, ऑफिस पार्टी और पारिवारिक कार्यक्रमों के लिए सुंदर केक तैयार करते हैं.",
+        popularOrders: "लोकप्रिय ऑर्डर",
+        order1: "चॉकलेट ट्रफल केक",
+        order2: "बटरस्कॉच क्रीम केक",
+        order3: "ताज़ा फ्रूट केक",
+        order4: "मैसेज वाला फोटो केक",
+        customCakeEyebrow: "अपना केक बनाएं",
+        customCakeTitle: "अपना खुद का केक पर्सनलाइज़ करें",
+        customCakeCopy: "फ्लेवर, साइज, शेप, मैसेज और सजावट का स्टाइल चुनें. विवरण भेजें, हमारी टीम अंतिम डिजाइन और कीमत कन्फर्म करने के लिए आपको कॉल करेगी.",
+        customerName: "आपका नाम",
+        customerPhone: "फोन नंबर",
+        cakeFlavor: "केक फ्लेवर",
+        cakeSize: "केक साइज",
+        cakeShape: "केक शेप",
+        pickupDate: "पिकअप तारीख",
+        cakeDeliveryTime: "डिलीवरी समय",
+        cakeMessage: "केक पर मैसेज",
+        cakeDeliveryAddress: "डिलीवरी पता",
+        designNotes: "डिजाइन नोट्स",
+        sendCakeRequest: "केक रिक्वेस्ट भेजें",
+        foodOrderEyebrow: "डिलीवरी ऑर्डर",
+        foodOrderTitle: "अपना पता जोड़ें और खाना ऑर्डर करें",
+        foodOrderCopy: "हमें बताएं कि आपको क्या चाहिए, कहां डिलीवर करना है, और आपसे कैसे संपर्क करना है. हम बनाने से पहले फोन पर आपका ऑर्डर कन्फर्म करेंगे.",
+        orderName: "आपका नाम",
+        orderPhone: "फोन नंबर",
+        foodItems: "फूड आइटम",
+        orderQuantity: "मात्रा",
+        deliveryTime: "पसंदीदा डिलीवरी समय",
+        deliveryAddress: "डिलीवरी पता",
+        deliveryNotes: "डिलीवरी नोट्स",
+        sendFoodOrder: "फूड ऑर्डर भेजें",
+        partyEyebrow: "पार्टी हॉल",
+        partyTitle: "हमारा कैफे पार्टी हॉल बुक करें",
+        partyCopy: "जन्मदिन, छोटी सेलिब्रेशन, ऑफिस ट्रीट और फैमिली गेदरिंग के लिए बटरबीन्स कैफे के खाने के साथ प्लान करें.",
+        partyName: "आपका नाम",
+        partyPhone: "फोन नंबर",
+        partyDate: "पार्टी तारीख",
+        partyTime: "पार्टी समय",
+        guestCount: "मेहमानों की संख्या",
+        partyType: "पार्टी प्रकार",
+        partyFood: "पार्टी के लिए खाना",
+        partyNotes: "डेकोरेशन और खास नोट्स",
+        sendPartyBooking: "पार्टी हॉल बुकिंग भेजें",
+        aboutEyebrow: "हमारे बारे में",
+        aboutTitle: "दोस्तों, परिवारों और रोज़ की क्रेविंग्स के लिए बेक किया गया.",
+        aboutCopy: "बटरबीन्स कैफे एक पड़ोस की बेकरी कैफे है जो ताज़ी तैयारी, भरोसेमंद स्वाद और दोस्ताना सेवा पर ध्यान देती है. रोज़ के स्नैक्स के लिए आएं या अपने अगले सेलिब्रेशन के लिए ऑर्डर करें.",
+        contactEyebrow: "आएं या ऑर्डर करें",
+        contactTitle: "बटरबीन्स कैफे से संपर्क करें",
+        contactCopy: "केक, बल्क ऑर्डर और पार्टी स्नैक्स के लिए पहले कॉल करें.",
+        phone: "फोन",
+        address: "पता",
+        addressValue: "मेन रोड, आपका शहर",
+        email: "ईमेल",
+        footerCopy: "ताज़ी ब्रेड, केक, कुकीज़ और स्नैक्स रोज़ बनाए जाते हैं."
+      }
+    };
+
+    const languageSelect = document.getElementById("languageSelect");
+    const breadCard = document.getElementById("breadCard");
+    const breadOptions = document.getElementById("breadOptions");
+    const cakeCard = document.getElementById("cakeCard");
+    const cakeOptions = document.getElementById("cakeOptions");
+    const cookieCard = document.getElementById("cookieCard");
+    const cookieOptions = document.getElementById("cookieOptions");
+    const pizzaCard = document.getElementById("pizzaCard");
+    const pizzaOptions = document.getElementById("pizzaOptions");
+    const sandwichCard = document.getElementById("sandwichCard");
+    const sandwichOptions = document.getElementById("sandwichOptions");
+    const burgerCard = document.getElementById("burgerCard");
+    const burgerOptions = document.getElementById("burgerOptions");
+    const noodleCard = document.getElementById("noodleCard");
+    const noodleOptions = document.getElementById("noodleOptions");
+    const foodOrderSection = document.getElementById("food-order");
+    const cartPanel = document.getElementById("cartPanel");
+    const cartSummary = document.getElementById("cartSummary");
+    const finalCartList = document.getElementById("finalCartList");
+    const upiNote = document.getElementById("upiNote");
+    const addBreadToCart = document.getElementById("addBreadToCart");
+    const addCakeToCart = document.getElementById("addCakeToCart");
+    const addCookieToCart = document.getElementById("addCookieToCart");
+    const addPizzaToCart = document.getElementById("addPizzaToCart");
+    const addSandwichToCart = document.getElementById("addSandwichToCart");
+    const addBurgerToCart = document.getElementById("addBurgerToCart");
+    const addNoodleToCart = document.getElementById("addNoodleToCart");
+    const addFoodToCart = document.getElementById("addFoodToCart");
+    const foodItemsInput = document.getElementById("foodItemsInput");
+    const foodQuantityInput = document.getElementById("foodQuantityInput");
+    const couponForm = document.getElementById("couponForm");
+    const couponCode = document.getElementById("couponCode");
+    const couponMessage = document.getElementById("couponMessage");
+    let currentLanguage = "en";
+    let cartItems = [];
+
+    function setLanguage(language) {
+      const dictionary = translations[language] || translations.en;
+
+      currentLanguage = language;
+      document.documentElement.lang = language;
+
+      document.querySelectorAll("[data-i18n]").forEach((element) => {
+        const key = element.dataset.i18n;
+        if (dictionary[key]) {
+          element.textContent = dictionary[key];
+        }
+      });
+
+      document.querySelectorAll("[data-i18n-aria]").forEach((element) => {
+        const key = element.dataset.i18nAria;
+        if (dictionary[key]) {
+          element.setAttribute("aria-label", dictionary[key]);
+        }
+      });
+
+      renderCart();
+    }
+
+    languageSelect.addEventListener("change", (event) => {
+      setLanguage(event.target.value);
+    });
+
+    function closeOptionPanels(exceptPanel) {
+      [
+        [breadCard, breadOptions],
+        [cakeCard, cakeOptions],
+        [cookieCard, cookieOptions],
+        [pizzaCard, pizzaOptions],
+        [sandwichCard, sandwichOptions],
+        [burgerCard, burgerOptions],
+        [noodleCard, noodleOptions]
+      ].forEach(([card, panel]) => {
+        if (panel !== exceptPanel) {
+          panel.hidden = true;
+          card.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+
+    function toggleBreadOptions() {
+      const isHidden = breadOptions.hidden;
+      closeOptionPanels(breadOptions);
+      breadOptions.hidden = !isHidden;
+      breadCard.setAttribute("aria-expanded", String(isHidden));
+
+      if (isHidden) {
+        breadOptions.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    breadCard.addEventListener("click", toggleBreadOptions);
+    breadCard.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        toggleBreadOptions();
+      }
+    });
+
+    function toggleCakeOptions() {
+      const isHidden = cakeOptions.hidden;
+      closeOptionPanels(cakeOptions);
+      cakeOptions.hidden = !isHidden;
+      cakeCard.setAttribute("aria-expanded", String(isHidden));
+
+      if (isHidden) {
+        cakeOptions.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    cakeCard.addEventListener("click", toggleCakeOptions);
+    cakeCard.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        toggleCakeOptions();
+      }
+    });
+
+    function setupOptionCard(card, panel) {
+      function togglePanel() {
+        const isHidden = panel.hidden;
+        closeOptionPanels(panel);
+        panel.hidden = !isHidden;
+        card.setAttribute("aria-expanded", String(isHidden));
+
+        if (isHidden) {
+          panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      }
+
+      card.addEventListener("click", togglePanel);
+      card.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          togglePanel();
+        }
+      });
+    }
+
+    setupOptionCard(cookieCard, cookieOptions);
+    setupOptionCard(pizzaCard, pizzaOptions);
+    setupOptionCard(sandwichCard, sandwichOptions);
+    setupOptionCard(burgerCard, burgerOptions);
+    setupOptionCard(noodleCard, noodleOptions);
+
+    function renderCart() {
+      const dictionary = translations[currentLanguage] || translations.en;
+      cartSummary.innerHTML = "";
+      finalCartList.innerHTML = "";
+
+      cartItems.forEach((item) => {
+        const listItem = document.createElement("li");
+        listItem.textContent = item;
+        cartSummary.appendChild(listItem);
+
+        const finalListItem = document.createElement("li");
+        finalListItem.textContent = item;
+        finalCartList.appendChild(finalListItem);
+      });
+
+      if (cartItems.length === 0) {
+        const emptyItem = document.createElement("li");
+        emptyItem.textContent = dictionary.emptyCart;
+        finalCartList.appendChild(emptyItem);
+      }
+
+      cartPanel.hidden = cartItems.length === 0;
+    }
+
+    function addItemToCart(item) {
+      cartItems.push(item);
+      renderCart();
+      cartPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function fillOrderFormFromCart() {
+      if (!cartItems.length) {
+        return;
+      }
+
+      foodOrderSection.hidden = false;
+      foodItemsInput.value = cartItems.map((item, index) => `${index + 1}. ${item}`).join("\n");
+      foodQuantityInput.value = `${cartItems.length} item${cartItems.length === 1 ? "" : "s"}`;
+    }
+
+    function getSelectedBreadText() {
+      const dictionary = translations[currentLanguage] || translations.en;
+      const selectedBread = document.querySelector("input[name='breadType']:checked");
+      const selectedSprinkles = Array.from(document.querySelectorAll("input[name='sprinkle']:checked"));
+
+      if (!selectedBread) {
+        return "";
+      }
+
+      const breadName = selectedBread.nextElementSibling.textContent;
+      const sprinkleNames = selectedSprinkles.map((input) => input.nextElementSibling.textContent);
+      const sprinkles = sprinkleNames.length ? sprinkleNames.join(", ") : dictionary.noSprinkles;
+
+      return dictionary.cartSummaryText
+        .replace("{bread}", breadName)
+        .replace("{sprinkles}", sprinkles);
+    }
+
+    function getSelectedCakeText() {
+      const dictionary = translations[currentLanguage] || translations.en;
+      const selectedCake = document.querySelector("input[name='cakeType']:checked");
+
+      if (!selectedCake) {
+        return "";
+      }
+
+      return dictionary.cakeCartText.replace("{cake}", selectedCake.nextElementSibling.textContent);
+    }
+
+    function getSelectedOptionText(name) {
+      const selectedOption = document.querySelector(`input[name='${name}']:checked`);
+      return selectedOption ? selectedOption.nextElementSibling.textContent : "";
+    }
+
+    addBreadToCart.addEventListener("click", () => {
+      const item = getSelectedBreadText();
+      if (item) {
+        addItemToCart(item);
+      }
+    });
+
+    addCakeToCart.addEventListener("click", () => {
+      const item = getSelectedCakeText();
+      if (item) {
+        addItemToCart(item);
+      }
+    });
+
+    addCookieToCart.addEventListener("click", () => {
+      const item = getSelectedOptionText("cookieType");
+      if (item) {
+        addItemToCart(item);
+      }
+    });
+
+    addPizzaToCart.addEventListener("click", () => {
+      const item = getSelectedOptionText("pizzaType");
+      if (item) {
+        addItemToCart(item);
+      }
+    });
+
+    addSandwichToCart.addEventListener("click", () => {
+      const item = getSelectedOptionText("sandwichType");
+      if (item) {
+        addItemToCart(item);
+      }
+    });
+
+    addBurgerToCart.addEventListener("click", () => {
+      const item = getSelectedOptionText("burgerType");
+      if (item) {
+        addItemToCart(item);
+      }
+    });
+
+    addNoodleToCart.addEventListener("click", () => {
+      const item = getSelectedOptionText("noodleType");
+      if (item) {
+        addItemToCart(item);
+      }
+    });
+
+    addFoodToCart.addEventListener("click", () => {
+      const dictionary = translations[currentLanguage] || translations.en;
+      const items = foodItemsInput.value.trim();
+      const quantity = foodQuantityInput.value.trim();
+
+      if (!items || !quantity) {
+        foodItemsInput.reportValidity();
+        foodQuantityInput.reportValidity();
+        return;
+      }
+
+      addItemToCart(
+        dictionary.foodCartText
+          .replace("{quantity}", quantity)
+          .replace("{items}", items)
+      );
+    });
+
+    document.querySelectorAll(".cart-address-action").forEach((link) => {
+      link.addEventListener("click", fillOrderFormFromCart);
+    });
+
+    document.querySelectorAll("input[name='paymentMethod']").forEach((input) => {
+      input.addEventListener("change", () => {
+        upiNote.hidden = input.value !== "Pay Now using UPI" || !input.checked;
+      });
+    });
+
+    couponForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const dictionary = translations[currentLanguage] || translations.en;
+      const code = couponCode.value.trim().toUpperCase();
+      const isValidCoupon = code === "SWEET10";
+
+      couponMessage.textContent = isValidCoupon ? dictionary.couponSuccess : dictionary.couponError;
+      couponMessage.classList.toggle("is-success", isValidCoupon);
+    });
+  </script>
+</body>
+</html>
